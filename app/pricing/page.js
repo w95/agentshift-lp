@@ -1,35 +1,64 @@
+import { pageMeta } from '@/lib/metadata'
 import Link from 'next/link'
+import JsonLd from '@/components/JsonLd'
 import PricingGrid from '@/components/PricingGrid'
 import { Cta, PageHead, SectionHead } from '@/components/ui'
+import { FAQ, PLANS } from '@/data/pricing'
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/data/site'
 
-export const metadata = {
+export const metadata = pageMeta('/pricing', {
   title: 'Pricing',
   description:
     'Free to build, usage-based in production, custom for regulated and air-gapped deployments.',
-}
+})
 
-const FAQ = [
-  {
-    q: 'What counts as an agent step?',
-    a: 'One model call or one tool call inside a run. Evaluation runs on the Developer tier do not count against your included steps.',
-  },
-  {
-    q: 'What happens when I go over?',
-    a: 'Additional steps are billed per thousand at the rate on your order form. Nothing stops working, and you can set a hard spend cap per workspace.',
-  },
-  {
-    q: 'Is private deployment really on the Team plan?',
-    a: 'Yes. VPC deployment is not an enterprise upsell here. Air-gapped and on-prem need Enterprise because they need us.',
-  },
-  {
-    q: 'Do you train on our data?',
-    a: 'No. Customer data is never used to train shared models, on any tier. Zero-retention mode is available on Enterprise.',
-  },
-]
+const PRICING_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareApplication',
+      name: SITE_NAME,
+      url: SITE_URL,
+      description: SITE_DESCRIPTION,
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Cloud, AWS, GCP, Azure, on-premises',
+      publisher: { '@id': `${SITE_URL}/#organization` },
+      offers: PLANS.map((plan) => ({
+        '@type': 'Offer',
+        name: plan.name,
+        description: `${plan.note}. ${plan.items.join('; ')}.`,
+        url: `${SITE_URL}/pricing#plan-${plan.id}`,
+        category: plan.amount === 0 ? 'free' : 'subscription',
+        // Enterprise is priced per contract, so it carries no price fields.
+        ...(plan.amount === null
+          ? {}
+          : {
+              price: plan.amount,
+              priceCurrency: 'USD',
+              priceSpecification: {
+                '@type': 'UnitPriceSpecification',
+                price: plan.amount,
+                priceCurrency: 'USD',
+                unitCode: 'MON',
+              },
+            }),
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: FAQ.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ],
+}
 
 export default function PricingPage() {
   return (
     <>
+      <JsonLd data={PRICING_JSON_LD} />
       <PageHead
         eyebrow="Pricing"
         title="Three ways to run it"
@@ -49,14 +78,16 @@ export default function PricingPage() {
       <section className="section-tight">
         <div className="wrap wrap-narrow">
           <SectionHead title="Questions people actually ask" />
-          <div className="rows">
+          <dl className="rows" style={{ margin: 0 }}>
             {FAQ.map((item) => (
               <div key={item.q} className="rowitem" style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
-                <span className="h4">{item.q}</span>
-                <span className="body small">{item.a}</span>
+                <dt className="h4">{item.q}</dt>
+                <dd className="body small" style={{ margin: 0 }}>
+                  {item.a}
+                </dd>
               </div>
             ))}
-          </div>
+          </dl>
           <p className="body small mt-24">
             Something not covered?{' '}
             <Link href="/support" style={{ textDecoration: 'underline' }}>

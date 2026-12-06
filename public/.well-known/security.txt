@@ -1,0 +1,7 @@
+# Security contact for agentshift.ai (RFC 9116).
+# Renew the Expires date before it passes; scanners treat an expired file as absent.
+Contact: mailto:security@agentshift.ai
+Expires: 2027-11-30T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://agentshift.ai/.well-known/security.txt
+Policy: https://agentshift.ai/support#security

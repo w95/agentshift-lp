@@ -1,9 +1,10 @@
+import { pageMeta } from '@/lib/metadata'
 import { PageHead } from '@/components/ui'
 
-export const metadata = {
+export const metadata = pageMeta('/terms', {
   title: 'Terms & Conditions',
   description: 'The terms governing use of the Agentshift website and platform.',
-}
+})
 
 const SECTIONS = [
   {

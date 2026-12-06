@@ -56,7 +56,16 @@ export default function SignupForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="stack gap-12">
+    // action/method make the form a plain HTML POST, so it still submits for
+    // clients that do not run JavaScript (including most AI agents). With
+    // JavaScript, handleSubmit intercepts and stays on the page.
+    <form
+      action={ENDPOINT}
+      method="POST"
+      onSubmit={handleSubmit}
+      className="stack gap-12"
+      aria-label="Create a free Agentshift workspace"
+    >
       <div className="form-row">
         <div className="field">
           <label className="mono-label" htmlFor="work-email">

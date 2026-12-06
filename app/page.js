@@ -3,6 +3,9 @@ import PricingGrid from '@/components/PricingGrid'
 import Rotator from '@/components/Rotator'
 import SignupForm from '@/components/SignupForm'
 import { Cta, SectionHead } from '@/components/ui'
+import { pageMeta } from '@/lib/metadata'
+
+export const metadata = pageMeta('/')
 
 const TICKER = [
   'evaluation suites',
