@@ -1,10 +1,11 @@
+import { pageMeta } from '@/lib/metadata'
 import { Cta, PageHead } from '@/components/ui'
 
-export const metadata = {
+export const metadata = pageMeta('/manifesto', {
   title: 'Manifesto',
   description:
     'Why we build Agentshift: reliability is infrastructure, privacy is a precondition, and an agent that does not learn is a liability.',
-}
+})
 
 export default function ManifestoPage() {
   return (

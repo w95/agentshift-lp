@@ -1,10 +1,11 @@
+import { pageMeta } from '@/lib/metadata'
 import { Cta, PageHead, SectionHead } from '@/components/ui'
 
-export const metadata = {
+export const metadata = pageMeta('/platform', {
   title: 'Platform',
   description:
     'Build, evaluate and operate AI agents inside your own security perimeter. Guardrails, eval gates, replayable traces and a correction loop.',
-}
+})
 
 const STAGES = [
   {

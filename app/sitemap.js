@@ -1,8 +1,8 @@
 import { ROUTES, SITE_URL } from '@/data/site'
 
-// Static build timestamp; reading the clock per request would opt the route
-// out of static generation.
-const LAST_MODIFIED = '2026-11-16'
+// Date of the last content change. Bump it when page content changes; reading
+// the clock instead would opt the route out of static generation.
+const LAST_MODIFIED = '2026-12-06'
 
 export default function sitemap() {
   return ROUTES.map((route) => ({

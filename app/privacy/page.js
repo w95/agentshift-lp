@@ -1,9 +1,10 @@
+import { pageMeta } from '@/lib/metadata'
 import { PageHead } from '@/components/ui'
 
-export const metadata = {
+export const metadata = pageMeta('/privacy', {
   title: 'Privacy Policy',
   description: 'How Agentshift collects, uses, stores and protects personal data.',
-}
+})
 
 // Ported verbatim from the previous site; wording unchanged.
 const BLOCKS = [

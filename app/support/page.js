@@ -1,10 +1,11 @@
+import { pageMeta } from '@/lib/metadata'
 import { Cta, PageHead, SectionHead } from '@/components/ui'
 
-export const metadata = {
+export const metadata = pageMeta('/support', {
   title: 'Support',
   description:
     'Support channels, response targets and security contact for Agentshift customers.',
-}
+})
 
 const CHANNELS = [
   {

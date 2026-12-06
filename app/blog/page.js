@@ -1,10 +1,11 @@
+import { pageMeta } from '@/lib/metadata'
 import { Cta, PageHead, SectionHead } from '@/components/ui'
 
-export const metadata = {
+export const metadata = pageMeta('/blog', {
   title: 'Blog',
   description:
     'Engineering write-ups on evaluation, private deployment and running AI agents in production.',
-}
+})
 
 const UPCOMING = [
   {

@@ -1,10 +1,11 @@
+import { pageMeta } from '@/lib/metadata'
 import { Cta, PageHead, SectionHead } from '@/components/ui'
 
-export const metadata = {
+export const metadata = pageMeta('/startups', {
   title: 'Startup Program',
   description:
     'Credits, hands-on onboarding and direct support for early-stage teams building AI agents.',
-}
+})
 
 const PERKS = [
   {

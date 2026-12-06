@@ -7,6 +7,8 @@ export default function PricingGrid() {
       {PLANS.map((plan) => (
         <div
           key={plan.name}
+          id={`plan-${plan.id}`}
+          data-plan={plan.id}
           className={`card ${plan.fill}`}
           style={plan.featured ? { boxShadow: 'var(--shadow-lg)' } : undefined}
         >

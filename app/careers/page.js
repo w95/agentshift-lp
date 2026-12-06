@@ -1,10 +1,11 @@
+import { pageMeta } from '@/lib/metadata'
 import { Cta, PageHead, SectionHead } from '@/components/ui'
 
-export const metadata = {
+export const metadata = pageMeta('/careers', {
   title: 'Careers',
   description:
     'Open roles at Agentshift. Small team, wide scope, remote and async-first across EU and US.',
-}
+})
 
 const ROLES = [
   { title: 'Founding Engineer — Agent Runtime', meta: 'Engineering · Remote (EU / US) · Full-time' },
